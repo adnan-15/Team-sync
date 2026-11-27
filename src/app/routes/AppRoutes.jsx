@@ -4,11 +4,14 @@ import Login from "../../features/auth/ui/pages/Login";
 import Register from "../../features/auth/ui/pages/Register";
 import DashboardLayout from "../layouts/DashboardLayout";
 import { createBrowserRouter, RouterProvider } from "react-router";
-import Home from "../../features/dashboard/ui/pages/Home";
 import { useDispatch } from "react-redux";
 import { currentLoggedEmployee } from "../../features/auth/state/auth/authAction";
 import ProtectedRoute from '../protectedRoutes/ProtectedRoute'
 import PublicRoute from "../protectedRoutes/PublicRoutes"
+import { commonRoutes } from "./commonRoutes";
+import RoleBaseRoute from "../protectedRoutes/RoleBaseRoute";
+import { adminRoutes } from "./adminRoutes.";
+import { employeeRoutes } from "./employeeRoutes";
 
 const AppRoutes = () => {
   let dispatch = useDispatch();
@@ -46,10 +49,15 @@ const AppRoutes = () => {
         {
           path: "",
           element: <DashboardLayout />,
-          children: [
+           children: [
+            ...commonRoutes,
             {
-              path: "",
-              element: <Home />,
+              element: <RoleBaseRoute allowedRoles={"admin"} />,
+              children: adminRoutes,
+            },
+            {
+              element: <RoleBaseRoute allowedRoles={"employee"} />,
+              children: employeeRoutes,
             },
           ],
         },

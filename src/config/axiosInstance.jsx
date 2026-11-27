@@ -10,8 +10,8 @@ axiosInstance.interceptors.response.use(
     async(error)=>{
         let originalReq = error.config;
 
-        if(error.response.status === 401 && !originalReq._retry){
-            originalReq._retry = true;
+        if(error.response?.status === 401 && !originalReq.retry){
+            originalReq.retry = true;
 
             try {
                 await axiosInstance.get("/auth/get-accessToken")
