@@ -42,6 +42,6 @@ let authSlice = createSlice({
   },
 });
 
-let { addEmployee, removeEmployee } = authSlice.actions;
+export let { addEmployee, removeEmployee } = authSlice.actions;
 
 export default authSlice.reducer;

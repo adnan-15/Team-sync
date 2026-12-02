@@ -19,9 +19,9 @@ const DashboardLayout = () => {
   return (
     <div className=' h-screen grid grid-cols-[1fr_7fr]'>
       <div className='border-r border-gray-500 p-4'><AsideNav/></div>
-      <div className='flex flex-col gap-5 p-4'>
-        <div><TopNav/></div>
-        <div><Outlet/></div>
+      <div className='flex flex-col gap-5 p-4 overflow-auto'>
+        <TopNav/>
+        <div className='h-full overflow-auto'><Outlet/></div>
       </div>
     </div>
   )
