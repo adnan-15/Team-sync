@@ -4,13 +4,15 @@ import { Navigate, Outlet } from 'react-router'
 
 const RoleBaseRoute = ({allowedRoles}) => {
 
-    let {employee} = useSelector((store)=>store.auth);
+    let {employee} = useSelector((store)=>store.auth)
 
-     if (!allowedRoles.includes(employee?.role)) {
-    return <Navigate to={"/unauthorized"} />;
-  }
+    if(!allowedRoles.includes(employee?.role)){
+        return <Navigate to={"/unauthorized"} />
+    }
 
-  return <Outlet/>
+  return (
+    <Outlet/>
+  )
 }
 
 export default RoleBaseRoute

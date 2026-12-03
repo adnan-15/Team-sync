@@ -6,7 +6,7 @@
 import { useForm } from "react-hook-form";
 
 import AddEmployeeHeader from "../components/addEmployee/AddEmployeeHeader";
-import EmployementDetailsForm from "../components/addEmployee/EmployementDetailsForm";
+import EmploymentDetailsForm from "../components/addEmployee/EmploymentDetailsForm";
 import FormActions from "../components/addEmployee/FormActions";
 import PersonalInfoForm from "../components/addEmployee/PersonalInfoForm";
 import { createEmployee } from "../../api/employeeApis";
@@ -64,7 +64,7 @@ const AddEmployee = () => {
           />
 
           {/* EMPLOYMENT DETAILS */}
-          <EmployementDetailsForm register={register} errors={errors} />
+          <EmploymentDetailsForm register={register} errors={errors} />
 
           {/* ACTIONS */}
           <FormActions />

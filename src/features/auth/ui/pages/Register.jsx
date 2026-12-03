@@ -2,6 +2,7 @@ import React from "react";
 import { User, Mail, Lock, Sparkles, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 
+
 const Register = () => {
   let { register, handleSubmit, onRegisterSubmit, errors, navigate } =
     useAuth();

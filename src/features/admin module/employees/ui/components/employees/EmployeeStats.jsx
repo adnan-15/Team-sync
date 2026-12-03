@@ -1,8 +1,8 @@
 import { Users, BriefcaseBusiness, Activity, UserPlus } from "lucide-react";
 import StatCard from "../StatCard";
 
-const EmployeeStats = ({ employees =[]}) => {
-  console.log(employees);
+const EmployeeStats = ({ employees }) => {
+  
   
   const activeEmployees = employees.filter((emp) => emp.status === "active");
 

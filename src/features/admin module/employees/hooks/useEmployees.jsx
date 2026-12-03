@@ -1,48 +1,48 @@
-import { useQuery } from "@tanstack/react-query";
-import { getAllEmployees } from "../api/employeeApis";
-import { useState } from "react";
+import { useQuery } from '@tanstack/react-query'
+import React, { useState } from 'react'
+import { getAllEmployees } from '../api/employeeApis'
 
-export let useEmployee = () => {
-  const [page, setPage] = useState(1);
-  const [filters, setFilters] = useState({
-    search: "",
-    role: "",
-    department: "",
-    status: "",
-  });
+const useEmployees = () => {
 
-  console.log("filters->", filters);
+    const [page,setPage]  = useState(1)
 
-  let { data, isPending, isFetching } = useQuery({
-    queryKey: ["employees", page, filters],
-    queryFn: () =>
-      getAllEmployees({
-        page,
-        limit: 20,
-        role: filters.role,
-        status: filters.status,
-        department: filters.department,
-        search: filters.search,
-      }),
-    staleTime: 100000,
-    keepPreviousData: true,
-    placeholderData: (prev) => prev,
-  });
+    const [filters,setFilters]=useState({
+        search:"",
+        role:"",
+        department:"",
+        status:"",
+    })
 
-  const handlePageChange = (newPage) => {
-    if (newPage < 1) return;
+    console.log("filters=>",filters);
+    
 
-    if (newPage > data?.pagination?.totalPages) return;
+    let {data,isPending,isFetching}  = useQuery({
+        queryKey:["employees",page,filters],
+        queryFn:()=>getAllEmployees({
+            page,
+            limit:20,
+            role:filters.role,
+            status:filters.status,
+            department:filters.department,
+            search:filters.search,
+        }),
+        staleTime:100000,
+        keepPreviousData:true,
+        placeholderData:(prev)=>prev
+    })
 
-    setPage(newPage);
-  };
+    
 
-  let handleSearchFilters = (name, value) => {
-    setPage(1);
+    const handlePageChange=(newPage)=>{
+        if(newPage<1) return ;
+        if(newPage> data?.pagination?.totalPages) return;
+        setPage(newPage);
+    }
 
-    setFilters({ ...filters, [name]: value });
-  };
-
+    const handleSearchFilters = (name,value)=>{
+        setPage(1);
+        setFilters({...filters,[name]:value})
+    }
   return {
     isPending,
     data,
@@ -50,5 +50,8 @@ export let useEmployee = () => {
     handlePageChange,
     filters,
     handleSearchFilters,
-  };
-};
+    
+  }
+}
+
+export default useEmployees

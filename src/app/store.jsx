@@ -1,12 +1,10 @@
-import { configureStore } from "@reduxjs/toolkit";
+import {configureStore} from "@reduxjs/toolkit"
 import authReducer from "../features/auth/state/auth/authSlice"
-import themeReducer from '../shared/state/themeSlice'
+import themeReducer from "../shared/state/themeSlice"
 
-let store = configureStore({
-  reducer: {
-    auth:authReducer,
-    theme:themeReducer,
-  },
-});
-
-export default store
+export let store = configureStore({
+    reducer:{
+        auth:authReducer,
+        theme:themeReducer,
+    }
+})

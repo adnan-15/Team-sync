@@ -1,5 +1,4 @@
-import { BuildingIcon, ChartArea, File, LayoutDashboard, List, PersonStanding, Presentation, Settings } from "lucide-react";
-import { Profiler } from "react";
+import { ArrowLeftToLineIcon, Building2, ChartArea, File, LayoutDashboard, MailExclamationPoint, ParkingCircleOffIcon, Settings, ThermometerSnowflake, ThermometerSnowflakeIcon } from "lucide-react";
 
 
 export let employeeNavigation = [
@@ -9,31 +8,32 @@ export let employeeNavigation = [
         icon:<LayoutDashboard/>
     },
     {
-        path:"/home/myTask",
-        title:"My-Task",
-        icon:<List/>
-    },
-    {
         path:"/home/chat",
         title:"Chats",
         icon:<ChartArea/>
     },
     {
-        path:"/home/attendance",
-        title:"Attendance",
-        icon:<Presentation/>
-    },
-    {
         path:"/home/profile",
         title:"Profile",
-        icon:<Profiler/>
+        icon:<ParkingCircleOffIcon/>
     },
     {
-        path:"/home/setting",
+        path:"/home/myTask",
+        title:"My-Task",
+        icon:<ThermometerSnowflakeIcon/>
+    },
+    {
+        path:"/home/attendance",
+        title:"Attendance",
+        icon:<ArrowLeftToLineIcon/>
+    }
+    ,{
+        path:"/home/settings",
         title:"Settings",
         icon:<Settings/>
-    },
+    }
 ]
+
 
 
 
@@ -44,19 +44,14 @@ export let adminNavigation = [
         icon:<LayoutDashboard/>
     },
     {
-        path:"/home/task",
-        title:"Task",
-        icon:<List/>
-    },
-    {
         path:"/home/chat",
         title:"Chats",
         icon:<ChartArea/>
     },
     {
-        path:"/home/employee",
-        title:"Employee",
-        icon:<PersonStanding/>
+        path:"/home/task",
+        title:"Task",
+        icon:<ThermometerSnowflake/>
     },
     {
         path:"/home/document",
@@ -64,13 +59,18 @@ export let adminNavigation = [
         icon:<File/>
     },
     {
-        path:"/home/setting",
+        path:"/home/department",
+        title:"Departments",
+        icon:<Building2/>
+    }
+    ,{
+        path:"/home/settings",
         title:"Settings",
         icon:<Settings/>
     },
     {
-        path:"/home/department",
-        title:"Departments",
-        icon:<BuildingIcon/>
-    },
+        path:"/home/employee",
+        title:"Employee",
+        icon:<MailExclamationPoint/>
+    }
 ]

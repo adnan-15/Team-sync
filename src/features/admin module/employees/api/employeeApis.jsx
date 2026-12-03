@@ -12,10 +12,10 @@ export let getAllEmployees = async ({
     let res = await axiosInstance.get(
       `/employee?page=${page}&limit=${limit}&search=${search}&role=${role}&department=${department}&status=${status}`,
     );
-    console.log(res)
     return res.data.data;
   } catch (error) {
     console.log("error in all employee api", error);
+    throw error;
   }
 };
 
@@ -25,16 +25,17 @@ export let createEmployee = async (data) => {
     console.log(res);
     return res.data.data;
   } catch (error) {
-    console.log("error in create emp api", error);
+    console.log("error in create employee api",error);
   }
 };
 
-export let updateEmployee = async(data)=>{
-    try {
-        let res = await axiosInstance.patch("/employee/update/")
-    } catch (error) {
-        
-    }
-}
 
-// getAllEmployees();
+export let updateEmployee = async(empId,data)=>{
+  try {
+    let res = await axiosInstance.patch(`/employee/update/${empId}`,data)
+    console.log(res);
+    return res
+  } catch (error) {
+    console.log("Error in update employee api",error);
+  }
+}
